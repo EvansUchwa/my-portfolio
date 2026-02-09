@@ -18,10 +18,10 @@ import {
   SkillIconsNodejsDark,
   SkillIconsPrisma,
   SkillIconsPostgresqlDark,
-  SkillIconsPhpDark,
   LogosRedis,
   LogosRabbitmqIcon,
   LogosPhp,
+  LogosStrapiIcon,
 } from "@/uikits/icons";
 import { getCookie } from "cookies-next";
 // {
@@ -82,6 +82,7 @@ export const technosIcons: technosIconType = {
   postgresql: <SkillIconsPostgresqlDark />,
   redis: <LogosRedis />,
   rabbitmq: <LogosRabbitmqIcon />,
+  strapi: <LogosStrapiIcon />,
 };
 
 export function getResumeLinkFromCookie() {

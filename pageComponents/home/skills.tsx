@@ -23,6 +23,7 @@ const HomeSkills = () => {
     { name: "Docker", icon: "docker" },
     { name: "Vercel", icon: "vercel" },
     { name: "Heroku", icon: "heroku" },
+    { name: "Strapi", icon: "strapi" },
   ];
 
   const frontEndTool = [
@@ -44,6 +45,7 @@ const HomeSkills = () => {
     techno[12],
     techno[13],
     techno[14],
+    techno[20]
   ];
 
   const devopsTools = [

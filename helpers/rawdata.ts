@@ -17,13 +17,21 @@ export const works: WorkType[] = [
     technos: ["php", "node", "css", "html", "js"],
   },
   {
-    name: "Dofra",
+    name: "Gold Wanted",
     description:
-      "Une application web destinée à aider les professionnels du déménagement et du transport de biens en France à trouver des clients. L'application est en cours de lancement et compte déjà une centaine d'entreprises et de clients préinscrits.",
-    img: "dofra.webp",
-    link: "https://dofra.fr",
-    technos: ["next", "mongo", "sass", "gitlab", "docker"],
+      "En tant que développeur de la version canadienne du site Gold Wanted, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
+    img: "goldwanted.webp",
+    link: "https://goldwanted.ca/",
+    technos: ["next", "sass", "docker"],
   },
+  // {
+  //   name: "Dofra",
+  //   description:
+  //     "Une application web destinée à aider les professionnels du déménagement et du transport de biens en France à trouver des clients. L'application est en cours de lancement et compte déjà une centaine d'entreprises et de clients préinscrits.",
+  //   img: "dofra.webp",
+  //   link: "https://dofra.fr",
+  //   technos: ["next", "mongo", "sass", "gitlab", "docker"],
+  // },
   {
     name: "Refi",
     description:
@@ -33,13 +41,20 @@ export const works: WorkType[] = [
     technos: ["react", "node", "mongo", "css"],
   },
   {
-    name: "Ecomplane",
-    description:
-      "ECOMPLANE est une application conçue pour un particulier qui vend des formations en e-commerce. Elle simplifie et booste son activité en proposant des solutions adaptées pour maximiser les ventes et atteindre rapidement ses objectifs.",
-    img: "ecomplane.webp",
-    link: "https://ecomplane.com/",
-    technos: ["react", "node", "mongo", "sass"],
+    name: "Ce Portfolio",
+    description: "Ce propre portfolio en ligne.",
+    img: "portfolio.webp",
+    link: "https://edsv-portfolio.vercel.app/",
+    technos: ["next", "ts", "vercel"],
   },
+  // {
+  //   name: "Ecomplane",
+  //   description:
+  //     "ECOMPLANE est une application conçue pour un particulier qui vend des formations en e-commerce. Elle simplifie et booste son activité en proposant des solutions adaptées pour maximiser les ventes et atteindre rapidement ses objectifs.",
+  //   img: "ecomplane.webp",
+  //   link: "https://ecomplane.com/",
+  //   technos: ["react", "node", "mongo", "sass"],
+  // },
   {
     name: "CMPE Commodity",
     description:
@@ -48,22 +63,14 @@ export const works: WorkType[] = [
     link: "https://www.cmpecommodity.com/",
     technos: ["next", "sass", "github"],
   },
-  {
-    name: "Oruhr International",
-    description:
-      "En tant que développeur de la version internationale du site Or & Uhr International, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
-    img: "oruhr.webp",
-    link: "https://oruhrinternational.ch/",
-    technos: ["next", "sass", "docker"],
-  },
-  {
-    name: "Gold Wanted",
-    description:
-      "En tant que développeur de la version canadienne du site Gold Wanted, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
-    img: "goldwanted.webp",
-    link: "https://goldwanted.ca/",
-    technos: ["next", "sass", "docker"],
-  },
+  // {
+  //   name: "Oruhr International",
+  //   description:
+  //     "En tant que développeur de la version internationale du site Or & Uhr International, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
+  //   img: "oruhr.webp",
+  //   link: "https://oruhrinternational.ch/",
+  //   technos: ["next", "sass", "docker"],
+  // },
 
   {
     name: "Cleopatra",
@@ -73,15 +80,6 @@ export const works: WorkType[] = [
     link: "https://cleopatra.sx",
     technos: ["react", "node", "mongo", "sass", "docker"],
   },
-  {
-    name: "Cleopatra",
-    description:
-      "Une plateforme de rencontre pour adultes développée pour un client basé au Canada. Elle compte actuellement 4000 utilisateurs, dont 500 actifs.",
-    img: "cleopatra.webp",
-    link: "https://cleopatra.sx",
-    technos: ["react", "node", "mongo", "sass", "docker"],
-  },
-
   {
     name: "VidCensor",
     description:
@@ -105,13 +103,6 @@ export const works: WorkType[] = [
     img: "hiretop.webp",
     link: "https://hiretop-test.vercel.app/",
     technos: ["next", "mongo", "vercel"],
-  },
-  {
-    name: "Portfolio",
-    description: "Ce propre portfolio en ligne.",
-    img: "portfolio.webp",
-    link: "https://edsv-portfolio.vercel.app/",
-    technos: ["next", "ts", "vercel"],
   },
   {
     name: "MinanKon Martial Arts",
