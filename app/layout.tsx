@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import "../styles/index.scss";
 import "../styles/slick.min.css";
@@ -14,33 +14,49 @@ import { AppThemeContextProvider } from "@/contexts/theme";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "900"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Home | Evans Djossouvi",
-  applicationName: "Personal Website - Portfolio",
+  metadataBase: new URL("https://evansdjossouvi.com"),
+  title: "Evans Djossouvi | Développeur Fullstack",
+  applicationName: "Portfolio - Evans Djossouvi",
   description:
-    "Evans Djossouvi is a Fullstack Developer with expertise in modern web technologies including React.js, Node.js, Next.js, and Capacitor. Specializing in  SaaS applications, Evans creates powerful and scalable solutions for your business needs.",
+    "Evans Djossouvi est un développeur fullstack spécialisé en React.js, Node.js, Next.js et Capacitor. Conception de solutions SaaS performantes et scalables.",
   icons: "/logo.ico",
-  themeColor: "#9C6E5B",
   openGraph: {
     type: "website",
+    locale: "fr_FR",
     url: "https://evansdjossouvi.com/",
     siteName: "Evans Djossouvi",
+    title: "Evans Djossouvi | Développeur Fullstack",
+    description:
+      "Développeur fullstack spécialisé en React.js, Node.js, Next.js. Solutions web et SaaS sur mesure.",
     images: [
       {
-        url: "https://evansuchwa.github.io/img-assets/logo-portfolio.PNG",
+        url: "/logo-portfolio.PNG",
+        width: 512,
+        height: 512,
+        alt: "Logo Evans Djossouvi",
       },
     ],
   },
   keywords: [
-    "Fullstack Developer",
-    "Web Development",
+    "Développeur Fullstack",
     "React.js",
     "Node.js",
     "Next.js",
+    "Portfolio",
+    "Evans Djossouvi",
   ],
-  colorScheme: "light",
+  alternates: {
+    canonical: "https://evansdjossouvi.com/",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#9C6E5B",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -49,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <body className={poppins.className}>
         <AppThemeContextProvider>
           <Toaster richColors={true} />
@@ -63,7 +79,7 @@ export default function RootLayout({
                 <Footer />
               </div>
             </div>
-            <div className="customCursor"></div>
+            <div className="customCursor" aria-hidden="true" />
             <ThemeManager />
           </AppLoaderContextProvider>
         </AppThemeContextProvider>

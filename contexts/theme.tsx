@@ -1,9 +1,12 @@
 "use client";
+
 import React, {
   PropsWithChildren,
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
@@ -18,11 +21,13 @@ function getDefaultTheme() {
   }
   return "light";
 }
-type LoaderContextType = {
+
+type ThemeContextType = {
   theme: string;
-  toggleTheme: Function;
+  toggleTheme: () => void;
 };
-const ThemeContext = createContext<LoaderContextType | undefined>(undefined);
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 type ContextProviderProps = {
   children: React.ReactNode;
@@ -31,34 +36,34 @@ type ContextProviderProps = {
 export function AppThemeContextProvider({
   children,
 }: PropsWithChildren<ContextProviderProps>) {
-  const [theme, setTheme] = useState("");
+  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
-    setTheme(getDefaultTheme()!);
+    setTheme(getDefaultTheme());
   }, []);
 
-  function toggleTheme() {
-    if (typeof window !== "undefined") {
-      if (document.documentElement.classList.contains("dark")) {
-        window.localStorage.setItem("edsv-theme", "light");
-        setTheme("light");
-      } else {
-        window.localStorage.setItem("edsv-theme", "dark");
-        setTheme("dark");
-      }
-      document.documentElement.classList.toggle("dark");
-    }
-  }
+  const toggleTheme = useCallback(() => {
+    if (typeof window === "undefined") return;
+
+    const nextTheme = document.documentElement.classList.contains("dark")
+      ? "light"
+      : "dark";
+
+    window.localStorage.setItem("edsv-theme", nextTheme);
+    setTheme(nextTheme);
+    document.documentElement.classList.toggle("dark");
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      theme,
+      toggleTheme,
+    }),
+    [theme, toggleTheme]
+  );
 
   return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        toggleTheme,
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 
@@ -66,7 +71,7 @@ export function useAppTheme() {
   const context = useContext(ThemeContext);
   if (context === undefined) {
     throw new Error(
-      "useAppLoader must be used within an AppLoaderContextProvider"
+      "useAppTheme must be used within an AppThemeContextProvider"
     );
   }
   return context;

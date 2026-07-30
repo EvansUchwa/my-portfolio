@@ -3,7 +3,10 @@ import React from "react";
 function Footer() {
   return (
     <footer>
-      <p>&copy;2024 - Portfolio d'Evans Djossouvi · Fait avec ❤️</p>
+      <p>
+        &copy;{new Date().getFullYear()} - Portfolio d&apos;Evans Djossouvi ·
+        Fait avec ❤️
+      </p>
     </footer>
   );
 }

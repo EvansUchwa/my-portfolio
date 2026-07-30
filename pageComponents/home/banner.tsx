@@ -1,4 +1,6 @@
 "use client";
+
+import Image from "next/image";
 import { Typewriter } from "react-simple-typewriter";
 import { LinkButton } from "../../uikits/other";
 import { redirectToResume } from "@/helpers/others";
@@ -39,7 +41,14 @@ const HomeBanner = () => {
         </section>
 
         <section className="hbp-image">
-          <img src={"/img/metable.webp"} />
+          <Image
+            src="/img/metable.webp"
+            alt="Evans Djossouvi, développeur web fullstack"
+            width={720}
+            height={900}
+            priority
+            sizes="(max-width: 512px) 90vw, 40vw"
+          />
         </section>
       </div>
     </div>

@@ -8,7 +8,8 @@
   color: var(--textColor1);
   width: 100%;
   & > div:not(.home-banner) {
-    h1 {
+    h1,
+    h2.sectionTitle {
       margin-bottom: 25px;
     }
   }
@@ -72,6 +73,7 @@
         width: 80%;
         border-radius: 50px;
         height: 90%;
+        object-fit: cover;
         transform: rotate(-4deg);
         transition: all 0.5s;
         &:hover {

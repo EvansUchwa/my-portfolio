@@ -1,16 +1,18 @@
 "use client";
+
+import Image from "next/image";
 import { works } from "@/helpers/rawdata";
-import { CustomSelect, LinkButton, SectionTitle } from "../../uikits/other";
+import { CustomSelect, LinkButton } from "../../uikits/other";
+import { SectionTitle } from "../../uikits/sectionTitle";
 import Slider from "react-slick";
 import { ReactElement, useState } from "react";
-import { technosIcons } from "@/helpers/others";
+import { technosIcons } from "@/helpers/technosIcons";
 import {
   IcRoundArrowCircleLeft,
   IcRoundArrowCircleRight,
 } from "@/uikits/icons";
 
 const HomeWorks = () => {
-  const [iWorks, setiW] = useState([]);
   const [finalWorks, setFW] = useState(works);
 
   const settings = {
@@ -40,8 +42,8 @@ const HomeWorks = () => {
 
   function handleChange(selected: string) {
     if (selected != "all") {
-      let filter = works.filter((item) => item.technos.includes(selected));
-      if (filter && filter.length > 0) {
+      const filter = works.filter((item) => item.technos.includes(selected));
+      if (filter.length > 0) {
         setFW(filter);
       }
     } else {
@@ -69,20 +71,30 @@ const HomeWorks = () => {
       <div className="wp-workList">
         <Slider {...settings}>
           {finalWorks.map((item, i) => (
-            <div key={"work nb " + i} className="workCardContainer">
-              <article
-                className="workCard"
-                style={{
-                  backgroundImage: "url(" + "/img/" + item.img + ")",
-                }}
-              >
+            <div key={item.name + i} className="workCardContainer">
+              <article className="workCard">
+                <Image
+                  src={"/img/" + item.img}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  className="workCardBg"
+                  aria-hidden
+                  priority={i === 0}
+                />
                 <section>
-                  <img src={"/img/" + item.img} alt="random" />
+                  <Image
+                    src={"/img/" + item.img}
+                    alt={`Aperçu du projet ${item.name}`}
+                    width={900}
+                    height={560}
+                    sizes="(max-width: 512px) 85vw, 60vw"
+                  />
                   <h3 className="notranslate">{item.name}</h3>
                   <p>{item.description}</p>
                   <div>
                     {item.technos.map((icon, j) => (
-                      <article key={"work " + i + " techno pic nb" + j}>
+                      <article key={item.name + "-techno-" + j}>
                         {technosIcons[icon]}
                       </article>
                     ))}
@@ -92,6 +104,7 @@ const HomeWorks = () => {
                     text={"Consulter le projet"}
                     link={item.link}
                     target="_blank"
+                    rel="noopener noreferrer"
                   />
                 </section>
               </article>
