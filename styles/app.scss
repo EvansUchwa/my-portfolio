@@ -246,11 +246,12 @@ aside a {
   }
 }
 
-h1.sectionTitle {
+h2.sectionTitle {
   position: relative;
   text-align: center;
   font-size: 40px;
   color: var(--textColor1);
+  margin-bottom: 25px;
   sup {
     white-space: nowrap;
     position: absolute;

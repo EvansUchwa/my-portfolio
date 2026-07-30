@@ -1,23 +1,49 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Client } from "node-mailjet";
 
-const mjApiKeyPublic = "7e3e9a909d84544c94e9a70466aed3ef";
-const mjApiKeyPrivate = "60373eee75411c9ee9664082883c7e28";
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(req: NextRequest) {
-    const mailjet = Client.apiConnect(mjApiKeyPublic, mjApiKeyPrivate);
+  const publicKey = process.env.MAILJET_API_KEY;
+  const privateKey = process.env.MAILJET_API_SECRET;
+
+  if (!publicKey || !privateKey) {
+    console.error("Mailjet credentials are missing");
+    return NextResponse.json(
+      { error: "Email service unavailable" },
+      { status: 500 }
+    );
+  }
+
+  try {
     const data = await req.json();
-    try {
-        const request = await mailjet.post("send").request({
-            FromEmail: "johnsonevans686@gmail.com",
-            FromName: "BNEX",
-            Subject: "Message de client depuis le portfolio!",
-            "Text-part": data.message,
-            "Html-part": "<p>" + data.message + "</p>!",
-            Recipients: [{ Email: "johnsonevans686@gmail.com" }],
-        });
-        return NextResponse.json(data);
-    } catch (error) {
-        console.log(error);
-        return NextResponse.json(null, { status: 400 });
+    const message =
+      typeof data?.message === "string" ? data.message.trim() : "";
+
+    if (!message || message.length > 5000) {
+      return NextResponse.json({ error: "Invalid message" }, { status: 400 });
     }
+
+    const mailjet = Client.apiConnect(publicKey, privateKey);
+    await mailjet.post("send").request({
+      FromEmail: "johnsonevans686@gmail.com",
+      FromName: "BNEX",
+      Subject: "Message de client depuis le portfolio!",
+      "Text-part": message,
+      "Html-part": "<p>" + escapeHtml(message) + "</p>",
+      Recipients: [{ Email: "johnsonevans686@gmail.com" }],
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ error: "Failed to send" }, { status: 400 });
+  }
 }

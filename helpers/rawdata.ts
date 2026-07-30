@@ -17,11 +17,19 @@ export const works: WorkType[] = [
     technos: ["php", "node", "css", "html", "js"],
   },
   {
-    name: "Gold Wanted",
+    name: "Prestige Gold",
     description:
       "En tant que développeur de la version canadienne du site Gold Wanted, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
-    img: "goldwanted.webp",
-    link: "https://goldwanted.ca/",
+    img: "prestigegold.webp",
+    link: "https://prestigegold.ca/",
+    technos: ["next", "sass", "docker"],
+  },
+  {
+    name: "Prestige Gold Beta",
+    description:
+      "Un prototype de la version canadienne du site Prestige Gold, réalisé et valide par le client. et qui avait servi de vitrine en attendant la mise en production de la version finale.",
+    img: "prestigegold-beta.webp",
+    link: "https://prestigegold-beta.vercel.app/",
     technos: ["next", "sass", "docker"],
   },
   // {

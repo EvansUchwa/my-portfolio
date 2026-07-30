@@ -1,21 +1,12 @@
 "use client";
+
 import {
   ButtonPropsType,
   CustomSelectOptionType,
   CustomSelectPropsType,
   LinkButtonPropsType,
-  SectionTitlePropsType,
 } from "@/types/others";
-import React, { useEffect, useState } from "react";
-
-export function SectionTitle({ title }: SectionTitlePropsType) {
-  return (
-    <h1 className="sectionTitle">
-      <sup>{title} </sup>
-      {title}
-    </h1>
-  );
-}
+import { useState } from "react";
 
 export function Button({ text, isOutline }: ButtonPropsType) {
   return (
@@ -24,6 +15,7 @@ export function Button({ text, isOutline }: ButtonPropsType) {
     </button>
   );
 }
+
 export function LinkButton({
   text,
   isOutline,
@@ -49,17 +41,14 @@ export function CustomSelect({
   const [currentOption, setCO] = useState<string | null>(null);
   const [currentOptionId, setCOI] = useState<number>(0);
   const [optionsVisible, setOV] = useState<boolean>(false);
+
   function handleChange(item: CustomSelectOptionType, i: number) {
     setCO(item.value);
     setCOI(i);
     setOV(false);
+    afterChange(item.value);
   }
 
-  useEffect(() => {
-    if (currentOption) {
-      afterChange(currentOption);
-    }
-  }, [currentOption]);
   return (
     <div
       className={
