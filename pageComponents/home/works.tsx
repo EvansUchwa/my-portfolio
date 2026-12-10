@@ -1,13 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import ProjectSheet from "./projectSheet";
+import { WorkType } from "@/types/others";
 import { works } from "@/helpers/rawdata";
 import { SectionTitle } from "../../uikits/sectionTitle";
 import { technosIcons } from "@/helpers/technosIcons";
 
-// « Ce portfolio » reste dans la collection, mais le tunnel montre les projets clients
-const FEATURED = works.filter((w) => w.name !== "Ce Portfolio").slice(0, 5);
+// Ordre des projets phares du tunnel, choisi par Evans
+const FEATURED_ORDER = ["France-Assist", "Beautyswapp", "Genius Mama", "Kloo", "Safe"];
+const FEATURED = FEATURED_ORDER.map((n) => works.find((w) => w.name === n)).filter(
+  (w): w is (typeof works)[number] => Boolean(w)
+);
 
 const FILTERS = [
   { label: "Tous", value: "all" },
@@ -19,7 +24,7 @@ const FILTERS = [
 
 /** Tunnel spatial : la section est épinglée, et le défilement fait voyager la caméra
  *  à travers les projets, qui arrivent du fond et passent à côté de nous. */
-function WorksTunnel() {
+function WorksTunnel({ onOpen }: { onOpen: (w: WorkType) => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const n = FEATURED.length;
@@ -89,6 +94,7 @@ function WorksTunnel() {
                         </span>
                       ))}
                     </div>
+                    <div className="tcard-actions">
                     {item.link ? (
                       <a
                         href={item.link}
@@ -104,6 +110,16 @@ function WorksTunnel() {
                     ) : (
                       <span className="tcard-soon">Lien bientôt disponible</span>
                     )}
+                    <button
+                      type="button"
+                      className="tcard-more"
+                      onClick={() => onOpen(item)}
+                      data-ripple
+                      tabIndex={i === active ? 0 : -1}
+                    >
+                      Tout lire
+                    </button>
+                    </div>
                   </div>
                 </div>
                 <span className="tilt-glare" aria-hidden />
@@ -135,6 +151,8 @@ function WorksTunnel() {
 
 const HomeWorks = () => {
   const [filter, setFilter] = useState("all");
+  const [open, setOpen] = useState<WorkType | null>(null);
+  const close = useCallback(() => setOpen(null), []);
   const list = useMemo(
     () => filter === "all"
         ? works
@@ -153,7 +171,7 @@ const HomeWorks = () => {
         </p>
       </div>
 
-      <WorksTunnel />
+      <WorksTunnel onOpen={setOpen} />
 
       <div className="hw-all" data-scene>
         <div className="hw-all-head" data-reveal>
@@ -177,12 +195,12 @@ const HomeWorks = () => {
 
         <div className="wgrid" key={filter}>
           {list.map((item, i) => (
-            <a
+            <button
+              type="button"
               key={item.name}
-              href={item.link || undefined}
-              target={item.link ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className={"wcard" + (item.link ? "" : " no-link")}
+              onClick={() => setOpen(item)}
+              aria-label={`Aperçu du projet ${item.name}`}
+              className="wcard"
               style={{ ["--i" as string]: i }}
               data-tilt="10"
               data-ripple
@@ -206,15 +224,16 @@ const HomeWorks = () => {
                     </span>
                   ))}
                   <i className="wcard-go" aria-hidden>
-                    ↗
+                    +
                   </i>
                 </div>
               </div>
               <span className="tilt-glare" aria-hidden />
-            </a>
+            </button>
           ))}
         </div>
       </div>
+      <ProjectSheet work={open} onClose={close} />
     </section>
   );
 };
