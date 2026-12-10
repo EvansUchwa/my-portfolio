@@ -7,7 +7,7 @@ export const allWorks: WorkType[] = [
       "En tant que Lead Dev Fullstack, je développe Beautyswapp, une marketplace de seconde main dédiée à la beauté : les utilisatrices y vendent et achètent des produits de maquillage, de soin et d'hygiène, avec boutique, messagerie, favoris, panier et livraison en France métropolitaine. La plateforme est disponible en français et en anglais.",
     img: "beautyswapp.webp",
     link: "https://beautyswapp.com/fr",
-    technos: [], // TODO : technos à confirmer avec Evans
+    technos: ["next", "strapi", "zustand", "stripe"],
   },
   {
     name: "Genius Mama",
@@ -15,7 +15,7 @@ export const allWorks: WorkType[] = [
       "En tant que Lead Dev Fullstack, je développe Genius Mama, une application pensée pour accompagner les mamans et simplifier la vie de famille. Une nouvelle version plus simple et plus utile est en préparation, avec une liste d'attente ouverte en attendant son lancement.",
     img: "geniusmama.webp",
     link: "https://geniusmamaos.com/",
-    technos: [], // TODO : technos à confirmer avec Evans
+    technos: ["next", "reactnative", "redux", "stripe"],
   },
   {
     name: "Safe",

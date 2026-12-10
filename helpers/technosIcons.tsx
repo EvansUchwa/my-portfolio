@@ -23,11 +23,19 @@ import {
   LogosStrapiIcon,
   LogosKotlinIcon,
   LogosAndroidIcon,
+  LogosStripe,
+  LogosRedux,
+  LogosZustand,
+  SkillIconsReactDark as ReactNativeIcon,
 } from "@/uikits/icons";
 
 export const technosIcons: technosIconType = {
   kotlin: <LogosKotlinIcon />,
   android: <LogosAndroidIcon />,
+  stripe: <LogosStripe />,
+  redux: <LogosRedux />,
+  zustand: <LogosZustand />,
+  reactnative: <ReactNativeIcon />,
   html: <SkillIconsHtml />,
   css: <SkillIconsCss />,
   js: <SkillIconsJavascript />,

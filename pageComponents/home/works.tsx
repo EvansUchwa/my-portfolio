@@ -136,7 +136,11 @@ function WorksTunnel() {
 const HomeWorks = () => {
   const [filter, setFilter] = useState("all");
   const list = useMemo(
-    () => (filter === "all" ? works : works.filter((w) => w.technos.includes(filter))),
+    () => filter === "all"
+        ? works
+        : works.filter((w) =>
+            w.technos.some((t) => t === filter || (filter === "react" && t === "reactnative"))
+          ),
     [filter]
   );
 
