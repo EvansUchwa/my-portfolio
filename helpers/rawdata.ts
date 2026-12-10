@@ -4,7 +4,7 @@ export const allWorks: WorkType[] = [
   {
     name: "Beautyswapp",
     description:
-      "En tant que Lead Dev Fullstack, je développe Beautyswapp, une marketplace de seconde main dédiée à la beauté : les utilisatrices y vendent et achètent des produits de maquillage, de soin et d'hygiène, avec boutique, messagerie, favoris, panier et livraison en France métropolitaine. La plateforme est disponible en français et en anglais.",
+      "En tant que Lead Dev Fullstack, j'ai développé Beautyswapp (de février à novembre 2026) et j'en assure aujourd'hui la maintenance. C'est une marketplace de seconde main dédiée à la beauté : les utilisatrices y vendent et achètent des produits de maquillage, de soin et d'hygiène, avec boutique, messagerie, favoris, panier, paiement Stripe et livraison en France métropolitaine. La plateforme est disponible en français et en anglais.",
     img: "beautyswapp.webp",
     link: "https://beautyswapp.com/fr",
     technos: ["next", "strapi", "zustand", "stripe"],

@@ -4,34 +4,67 @@ import { useEffect, useRef, useState } from "react";
 import { technosIcons } from "@/helpers/technosIcons";
 import { SectionTitle } from "../../uikits/sectionTitle";
 
-const techno = [
-  { name: "Html5", icon: "html" },
-  { name: "Css3", icon: "css" },
-  { name: "Sass", icon: "sass" },
-  { name: "Javascript", icon: "js" },
-  { name: "Typescript", icon: "ts" },
-  { name: "React", icon: "react" },
-  { name: "NextJs", icon: "next" },
-  { name: "NodeJs", icon: "node" },
-  { name: "Php", icon: "php" },
-  { name: "Prisma", icon: "prisma" },
-  { name: "MongoDb", icon: "mongo" },
-  { name: "MySql", icon: "mysql" },
-  { name: "Postgresql", icon: "postgresql" },
-  { name: "Redis", icon: "redis" },
-  { name: "RabbitMq", icon: "rabbitmq" },
-  { name: "Github", icon: "github" },
-  { name: "Gitlab", icon: "gitlab" },
-  { name: "Docker", icon: "docker" },
-  { name: "Vercel", icon: "vercel" },
-  { name: "Heroku", icon: "heroku" },
-  { name: "Strapi", icon: "strapi" },
-] as const;
+const t = (name: string, icon: string) => ({ name, icon });
 
+// Même liste que sur le CV (FR/EN)
 const GROUPS = [
-  { title: "Mes outils Front-end", face: "Front", glyph: "</>", items: techno.slice(0, 7) },
-  { title: "Mes outils Back-end", face: "Back", glyph: "{ }", items: [...techno.slice(7, 15), techno[20]] },
-  { title: "Mes outils Devops", face: "DevOps", glyph: "∞", items: techno.slice(15, 20) },
+  {
+    title: "Mes outils Front-end",
+    face: "Front",
+    glyph: "</>",
+    items: [
+      t("Javascript", "js"),
+      t("Typescript", "ts"),
+      t("React", "react"),
+      t("NextJs", "next"),
+      t("Zustand", "zustand"),
+      t("Redux", "redux"),
+      t("Tailwind", "tailwind"),
+      t("Chakra UI", "chakra"),
+      t("Sass", "sass"),
+      t("Html5", "html"),
+      t("Css3", "css"),
+    ],
+  },
+  {
+    title: "Mes outils Mobile",
+    face: "Mobile",
+    glyph: "[ ]",
+    items: [t("React Native", "reactnative"), t("Android", "android"), t("Kotlin", "kotlin")],
+  },
+  {
+    title: "Mes outils Back-end & données",
+    face: "Back",
+    glyph: "{ }",
+    items: [
+      t("NodeJs", "node"),
+      t("Express", "express"),
+      t("Strapi", "strapi"),
+      t("Php", "php"),
+      t("GraphQL", "graphql"),
+      t("Stripe", "stripe"),
+      t("Redis", "redis"),
+      t("RabbitMq", "rabbitmq"),
+      t("Postgresql", "postgresql"),
+      t("MongoDb", "mongo"),
+      t("MySql", "mysql"),
+      t("Prisma", "prisma"),
+    ],
+  },
+  {
+    title: "Mes outils DevOps & déploiement",
+    face: "DevOps",
+    glyph: "∞",
+    items: [
+      t("Docker", "docker"),
+      t("Dokploy", "dokploy"),
+      t("Vercel", "vercel"),
+      t("Heroku", "heroku"),
+      t("Github", "github"),
+      t("Gitlab", "gitlab"),
+      t("Linux", "linux"),
+    ],
+  },
 ];
 
 // position pseudo-aléatoire (mais stable) d'où chaque tuile arrive avant de s'assembler
@@ -88,10 +121,9 @@ function SkillCube({ face, onFace }: { face: number; onFace: (f: number) => void
       }}
       onPointerUp={() => {
         if (drag === null) return;
-        let t = start.current.moved ? Math.round(-drag / 90) : turn + 1;
-        if (((t % 4) + 4) % 4 === 3) t += start.current.moved && -drag / 90 < t ? -1 : 1; // la 4e face est décorative
-        setTurn(t);
-        onFace(((t % 4) + 4) % 4);
+        const next = start.current.moved ? Math.round(-drag / 90) : turn + 1;
+        setTurn(next);
+        onFace(((next % 4) + 4) % 4);
         setDrag(null);
         setTiltX(-14);
       }}
@@ -100,16 +132,16 @@ function SkillCube({ face, onFace }: { face: number; onFace: (f: number) => void
         setTiltX(-14);
       }}
       role="img"
-      aria-label="Cube 3D des familles d'outils : Front-end, Back-end, DevOps"
+      aria-label="Cube 3D des familles d'outils : Front-end, Mobile, Back-end, DevOps"
     >
       <div className="cube" style={{ transform: `rotateX(${tiltX}deg) rotateY(${angle - 26}deg)` }}>
         {[0, 1, 2, 3].map((k) => {
-          const g = GROUPS[k % 3];
+          const g = GROUPS[k];
           return (
             <div key={k} className={"cube-face side f" + k + (k === face ? " is-on" : "")}>
-              <span className="cf-glyph">{k === 3 ? "ED" : g.glyph}</span>
-              <b>{k === 3 ? "Evans" : g.face}</b>
-              <small>{k === 3 ? "Fullstack" : g.items.length + " outils"}</small>
+              <span className="cf-glyph">{g.glyph}</span>
+              <b>{g.face}</b>
+              <small>{g.items.length + " outils"}</small>
             </div>
           );
         })}

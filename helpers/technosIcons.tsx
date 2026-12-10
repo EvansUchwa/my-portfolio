@@ -27,6 +27,12 @@ import {
   LogosRedux,
   LogosZustand,
   SkillIconsReactDark as ReactNativeIcon,
+  LogosGraphql,
+  LogosTailwind,
+  LogosChakra,
+  LogosExpress,
+  LogosLinux,
+  LogosDokploy,
 } from "@/uikits/icons";
 
 export const technosIcons: technosIconType = {
@@ -36,6 +42,12 @@ export const technosIcons: technosIconType = {
   redux: <LogosRedux />,
   zustand: <LogosZustand />,
   reactnative: <ReactNativeIcon />,
+  graphql: <LogosGraphql />,
+  tailwind: <LogosTailwind />,
+  chakra: <LogosChakra />,
+  express: <LogosExpress />,
+  linux: <LogosLinux />,
+  dokploy: <LogosDokploy />,
   html: <SkillIconsHtml />,
   css: <SkillIconsCss />,
   js: <SkillIconsJavascript />,
