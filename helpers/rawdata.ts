@@ -4,7 +4,7 @@ export const allWorks: WorkType[] = [
   {
     name: "Beautyswapp",
     description:
-      "Beautyswapp est une marketplace de seconde main dédiée à la beauté : les utilisatrices y vendent et achètent des produits de maquillage, de soin et d'hygiène, avec boutique, messagerie, favoris, panier et livraison en France métropolitaine. Le site est disponible en français et en anglais.",
+      "En tant que Lead Dev Fullstack, je développe Beautyswapp, une marketplace de seconde main dédiée à la beauté : les utilisatrices y vendent et achètent des produits de maquillage, de soin et d'hygiène, avec boutique, messagerie, favoris, panier et livraison en France métropolitaine. La plateforme est disponible en français et en anglais.",
     img: "beautyswapp.webp",
     link: "https://beautyswapp.com/fr",
     technos: [], // TODO : technos à confirmer avec Evans
@@ -12,9 +12,17 @@ export const allWorks: WorkType[] = [
   {
     name: "Genius Mama",
     description:
-      "Genius Mama est une application pensée pour accompagner les mamans et simplifier la vie de famille. Une nouvelle version plus simple et plus utile est en préparation, avec une liste d'attente ouverte en attendant son lancement.",
+      "En tant que Lead Dev Fullstack, je développe Genius Mama, une application pensée pour accompagner les mamans et simplifier la vie de famille. Une nouvelle version plus simple et plus utile est en préparation, avec une liste d'attente ouverte en attendant son lancement.",
     img: "geniusmama.webp",
     link: "https://geniusmamaos.com/",
+    technos: [], // TODO : technos à confirmer avec Evans
+  },
+  {
+    name: "Safe",
+    description:
+      "SAFE est une application Android de protection de la vie privée : photos et fichiers chiffrés de bout en bout en zero-knowledge, coffre-fort, verrouillage d'applications et contrôle à distance du téléphone en cas de vol, de perte ou de saisie. Disponible en APK bêta.",
+    img: "safe.webp",
+    link: "", // TODO : lien à confirmer avec Evans
     technos: [], // TODO : technos à confirmer avec Evans
   },
   {

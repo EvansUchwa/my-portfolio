@@ -89,17 +89,21 @@ function WorksTunnel() {
                         </span>
                       ))}
                     </div>
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="tcard-link"
-                      data-ripple
-                      data-magnetic="0.2"
-                      tabIndex={i === active ? 0 : -1}
-                    >
-                      Consulter le projet <span aria-hidden>↗</span>
-                    </a>
+                    {item.link ? (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tcard-link"
+                        data-ripple
+                        data-magnetic="0.2"
+                        tabIndex={i === active ? 0 : -1}
+                      >
+                        Consulter le projet <span aria-hidden>↗</span>
+                      </a>
+                    ) : (
+                      <span className="tcard-soon">Lien bientôt disponible</span>
+                    )}
                   </div>
                 </div>
                 <span className="tilt-glare" aria-hidden />
@@ -171,10 +175,10 @@ const HomeWorks = () => {
           {list.map((item, i) => (
             <a
               key={item.name}
-              href={item.link}
-              target="_blank"
+              href={item.link || undefined}
+              target={item.link ? "_blank" : undefined}
               rel="noopener noreferrer"
-              className="wcard"
+              className={"wcard" + (item.link ? "" : " no-link")}
               style={{ ["--i" as string]: i }}
               data-tilt="10"
               data-ripple

@@ -87,8 +87,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-position: top center;
+    object-position: left top;
     transform: scale(1.06);
+    transform-origin: left top;
     transition: transform 1.2s $ease-out;
   }
 }
@@ -377,4 +378,17 @@
   .tunnel-ghost {
     top: 22%;
   }
+}
+
+.tcard-soon {
+  align-self: flex-start;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.wcard.no-link .wcard-go {
+  display: none;
 }
