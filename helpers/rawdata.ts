@@ -35,7 +35,6 @@ export const allWorks: WorkType[] = [
   },
   {
     name: "Prestige Gold",
-    hidden: true, // gardé dans le code, masqué du site
     description:
       "En tant que développeur de la version canadienne du site Gold Wanted, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
     img: "prestigegold.webp",
@@ -44,6 +43,7 @@ export const allWorks: WorkType[] = [
   },
   {
     name: "Prestige Gold Beta",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Un prototype de la version canadienne du site Prestige Gold, réalisé et valide par le client. et qui avait servi de vitrine en attendant la mise en production de la version finale.",
     img: "prestigegold-beta.webp",
@@ -117,6 +117,7 @@ export const allWorks: WorkType[] = [
   },
   {
     name: "BNEX",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Un site vitrine pour une entreprise de marketing locale. Le site est actuellement en cours de lancement",
     img: "bnex.webp",
