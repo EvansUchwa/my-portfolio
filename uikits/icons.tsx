@@ -1078,3 +1078,28 @@ export function LogosStrapiIcon(props: SVGProps<SVGSVGElement>) {
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" {...props}>{/* Icon from SVG Logos by Gil Barbara - https://raw.githubusercontent.com/gilbarbara/logos/master/LICENSE.txt */}<path fill="#4945FF" d="M0 88.747c0-41.836 0-62.754 12.997-75.75S46.91 0 88.747 0h78.507c41.835 0 62.752 0 75.75 12.997C256 25.993 256 46.91 256 88.747v78.507c0 41.835 0 62.752-12.997 75.75C230.006 256 209.09 256 167.253 256H88.748c-41.836 0-62.754 0-75.75-12.997S0 209.09 0 167.253z" /><path fill="#FFF" d="M176.64 77.653H90.453V121.6H134.4v43.946h43.946V79.36c0-.943-.764-1.707-1.706-1.707" /><path fill="#FFF" d="M132.693 121.6h1.707v1.707h-1.707z" /><path fill="#9593FF" d="M90.453 121.6h42.24c.943 0 1.707.764 1.707 1.706v42.24H92.16a1.706 1.706 0 0 1-1.707-1.706zm43.947 43.946h43.946l-42.49 42.49c-.537.538-1.456.157-1.456-.602zM90.453 121.6H48.566c-.76 0-1.14-.92-.603-1.457l42.49-42.49z" /></svg>
   )
 }
+export function LogosKotlinIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" {...props}>
+      <defs>
+        <linearGradient id="kotlinGrad" x1="100%" x2="0%" y1="0%" y2="100%">
+          <stop offset="0%" stopColor="#E44857" />
+          <stop offset="47%" stopColor="#C711E1" />
+          <stop offset="100%" stopColor="#7F52FF" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#kotlinGrad)" d="M256 256H0V0h256L128 127.949z" />
+    </svg>
+  );
+}
+
+export function LogosAndroidIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
+      <path
+        fill="#3DDC84"
+        d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25m10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25"
+      />
+    </svg>
+  );
+}

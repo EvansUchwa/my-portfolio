@@ -21,9 +21,13 @@ import {
   LogosRabbitmqIcon,
   LogosPhp,
   LogosStrapiIcon,
+  LogosKotlinIcon,
+  LogosAndroidIcon,
 } from "@/uikits/icons";
 
 export const technosIcons: technosIconType = {
+  kotlin: <LogosKotlinIcon />,
+  android: <LogosAndroidIcon />,
   html: <SkillIconsHtml />,
   css: <SkillIconsCss />,
   js: <SkillIconsJavascript />,

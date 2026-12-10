@@ -20,10 +20,10 @@ export const allWorks: WorkType[] = [
   {
     name: "Safe",
     description:
-      "SAFE est une application Android de protection de la vie privée : photos et fichiers chiffrés de bout en bout en zero-knowledge, coffre-fort, verrouillage d'applications et contrôle à distance du téléphone en cas de vol, de perte ou de saisie. Disponible en APK bêta.",
+      "En tant que Lead Dev Fullstack web et mobile Android (Kotlin), j'ai développé SAFE, une application Android de protection de la vie privée : photos et fichiers chiffrés de bout en bout en zero-knowledge, coffre-fort, verrouillage d'applications et contrôle à distance du téléphone en cas de vol, de perte ou de saisie. Disponible en APK bêta.",
     img: "safe.webp",
-    link: "", // TODO : lien à confirmer avec Evans
-    technos: [], // TODO : technos à confirmer avec Evans
+    link: "https://safe-app.io/",
+    technos: ["android", "kotlin"], // TODO : stack web à confirmer avec Evans
   },
   {
     name: "France-Assist",
