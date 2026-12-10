@@ -1,20 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
-import "../styles/index.scss";
-import "../styles/slick.min.css";
-import { AsideNav } from "@/uikits/Nav";
-import Footer from "@/uikits/footer";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
-import { GoogleTranslate } from "@/pageComponents/others/googleTranslate";
-import { AppLoaderContextProvider } from "@/contexts/loader";
-import AppLoader from "@/uikits/loaders";
-import ThemeManager from "@/pageComponents/others/themeManager";
-import { AppThemeContextProvider } from "@/contexts/theme";
+import "../styles/table.scss";
 
-const poppins = Poppins({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "900"],
   display: "swap",
+  variable: "--f-display",
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  display: "swap",
+  variable: "--f-mono",
 });
 
 export const metadata: Metadata = {
@@ -55,8 +53,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#9C6E5B",
-  colorScheme: "light dark",
+  themeColor: "#0e2620",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -65,24 +63,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body className={poppins.className}>
-        <AppThemeContextProvider>
-          <Toaster richColors={true} />
-          <AppLoaderContextProvider>
-            <AppLoader />
-            <GoogleTranslate />
-            <div className="container">
-              <AsideNav />
-              <div className="containerVisible">
-                {children}
-                <Footer />
-              </div>
-            </div>
-            <div className="customCursor" aria-hidden="true" />
-            <ThemeManager />
-          </AppLoaderContextProvider>
-        </AppThemeContextProvider>
+    <html lang="fr" className={`${display.variable} ${mono.variable}`}>
+      <body>
+        <Toaster richColors position="top-center" />
+        {children}
       </body>
     </html>
   );
