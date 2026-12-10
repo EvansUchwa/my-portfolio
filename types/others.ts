@@ -2,6 +2,8 @@ import React, { ReactElement } from "react"
 
 export type SectionTitlePropsType = {
     title: string
+    index?: string
+    kicker?: string
 }
 export type ButtonPropsType = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
     text: string

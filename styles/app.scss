@@ -1,276 +1,48 @@
-:root {
-  --bgColor: #fff;
-  --textColor1: #121a33;
-}
-:root.dark {
-  --bgColor: #1e1f1f;
-  --textColor1: #a29d97;
-}
-
+/* ===== Jetons de design ===== */
 $primaryColor: #9c6e5b;
 $secondaryColor: #121a33;
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$mobile: 900px;
 
-::selection {
-  color: none;
-  background: none;
+:root {
+  --bg: #f5efe8;
+  --bg-2: #ebe1d6;
+  --surface: #fffaf5;
+  --surface-2: #f8f1ea;
+  --ink: #141a2e;
+  --ink-2: #474b5b;
+  --muted: #8b8479;
+  --brand: #9c6e5b;
+  --brand-ink: #7d5444;
+  --brand-soft: rgba(156, 110, 91, 0.14);
+  --navy: #121a33;
+  --line: rgba(20, 26, 46, 0.1);
+  --shadow: 0 1px 2px rgba(18, 26, 51, 0.06), 0 12px 32px -12px rgba(18, 26, 51, 0.22);
+  --shadow-lg: 0 2px 4px rgba(18, 26, 51, 0.05), 0 40px 80px -30px rgba(18, 26, 51, 0.45);
+  --glass: rgba(255, 250, 245, 0.72);
+  --radius: 26px;
+  --font-d: var(--font-display), "Poppins", system-ui, sans-serif;
+  /* compat. ancien code */
+  --bgColor: var(--bg);
+  --textColor1: var(--ink);
+  color-scheme: light;
 }
-
-/* For Mozilla Firefox */
-::-moz-selection {
-  color: none;
-  background: none;
-}
-
-* {
-  -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  cursor: none;
-  transition: background-color 0.3s ease-in, color 0.3s ease-out;
-}
-.customCursor {
-  position: fixed;
-  opacity: 0;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  mix-blend-mode: difference;
-  width: 80px;
-  margin-left: -40px;
-  margin-top: -40px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-color: $primaryColor;
-  transition-property: transform, scale, opacity;
-  transition-duration: 250ms;
-  transition-timing-function: ease-in-out;
-  scale: 0.3;
-  z-index: 999999999999999999;
-  &.customCursorInit {
-    opacity: 1;
-  }
-  &.customCursorHoveredLink {
-    transform: scale(2);
-  }
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-  border-radius: 50px;
-}
-::-webkit-scrollbar-track-piece {
-  background-color: $secondaryColor;
-}
-::-webkit-scrollbar-thumb:vertical {
-  height: 10px;
-  background-color: $primaryColor;
-}
-
-h1,
-.partTitle {
-  margin-bottom: 25px;
-  position: relative;
-}
-
-/*  */
-.fixedAsideNav {
-  width: 60px;
-  height: 60px;
-  border-radius: 80px;
-  background-color: rgba($color: $primaryColor, $alpha: 0.2);
-  backdrop-filter: blur(5px);
-  box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em,
-    rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
-
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  z-index: 999999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-  color: var(--textColor1);
-  transition: all 0.5s ease-in-out;
-
-  &:hover {
-    background-color: $primaryColor;
-    color: #efefef;
-  }
-}
-
-/*  */
-.container {
-  display: flex;
-  position: relative;
-  overflow: hidden;
-}
-.containerHided {
-  height: 100vh;
-  z-index: 100;
-  width: 100%;
-  background-color: var(--bgColor);
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  z-index: 1000;
-}
-.chNavLink {
-  margin: auto;
-  width: 90%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  height: 80vh;
-
-  span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-weight: bold;
-    color: var(--textColor1);
-
-    font-size: 5vh;
-    width: 40%;
-    text-transform: uppercase;
-    &:hover {
-      color: white;
-      background-color: $primaryColor;
-    }
-    // cursor: pointer;
-  }
-}
-.containerVisible {
-  z-index: 10100000;
-  width: 100%;
-  background-color: var(--bgColor);
-  transition: all 1s cubic-bezier(0.6, -0.28, 0.74, 0.05);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  scroll-behavior: smooth;
-  overflow-y: auto;
-  overflow-x: hidden;
-  height: 100vh;
-  transform-origin: 0 100%;
-}
-.containerVisibleRotate {
-  overflow-y: hidden;
-  transform: rotate(90deg) scale(0.4);
-  border-radius: 50px;
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  opacity: 0;
-  transition: all 1s cubic-bezier(0.6, -0.28, 0.74, 0.05);
-}
-
-.pageHeader {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 5%;
-  height: 10vh;
-  a {
-    color: white;
-  }
-}
-/* Debut partie logo */
-.logo {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  a {
-    margin: auto;
-    display: flex;
-    align-items: center;
-    color: $primaryColor !important;
-    font-weight: bold;
-    font-size: 30px;
-  }
-}
-/* Fin logo */
-
-/*  */
-.navBtn {
-  color: white;
-  transition: all 0.5s;
-}
-.asideNavActive {
-  color: $secondaryColor !important;
-  position: relative;
-  transition: all 0.5s;
-}
-aside a {
-  color: white;
-}
-.asideNavActive::after {
-  content: "";
-  top: 50%;
-  left: -15px;
-  transform: translateY(-50%);
-  position: absolute;
-  width: 10px;
-  height: 1px;
-  background-color: $secondaryColor;
-}
-
-.btnStyle {
-  background-color: $primaryColor;
-  margin-top: 10px;
-  color: white;
-  padding: 16px 35px;
-  border-radius: 50px;
-  display: flex;
-  align-items: center;
-  border: solid 1px transparent;
-
-  &:hover {
-    border-color: $primaryColor;
-
-    background-color: transparent;
-    color: $primaryColor;
-  }
-  &.btnOulineStyle {
-    background-color: transparent;
-    border-color: $primaryColor;
-    color: $primaryColor;
-    border-radius: 50px;
-    &:hover {
-      background-color: $primaryColor;
-      color: white;
-    }
-  }
-}
-
-h2.sectionTitle {
-  position: relative;
-  text-align: center;
-  font-size: 40px;
-  color: var(--textColor1);
-  margin-bottom: 25px;
-  sup {
-    white-space: nowrap;
-    position: absolute;
-    color: #9c6e5b30;
-    font-size: 60px;
-    width: 120%;
-    left: 0;
-    top: -50%;
-  }
-}
-
-@media screen and (max-width: 758px) {
-  .customCursor {
-    background-color: transparent;
-  }
-
-  .chNavLink {
-    span {
-      width: 100%;
-    }
-  }
+:root.dark {
+  --bg: #0c1021;
+  --bg-2: #121833;
+  --surface: #151c37;
+  --surface-2: #1a2242;
+  --ink: #f2eae2;
+  --ink-2: #bcb5ac;
+  --muted: #847e78;
+  --brand: #d19873;
+  --brand-ink: #e8b391;
+  --brand-soft: rgba(209, 152, 115, 0.16);
+  --navy: #070a17;
+  --line: rgba(255, 255, 255, 0.09);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  --glass: rgba(18, 24, 51, 0.72);
+  color-scheme: dark;
 }

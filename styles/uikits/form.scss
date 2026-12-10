@@ -1,89 +1,103 @@
-form{
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  .formikInput {
     display: flex;
     flex-direction: column;
-    gap: 15px 0;
-
-    .formikInput{
-        display: flex;
-        flex-direction: column;
-        gap: 10px 0;
-        label{
-
-        }
-          input,textarea{
-            width: 100%;
-            padding: 20px 15px;
-            border-radius: 16px;
-            border: solid 1px #efefef;
-            color: grey;
-            transition: all .5s;
-            background-color: rgba($color: #fff, $alpha: 0.1);
-            &:focus{
-              border-color: $secondaryColor;
-              outline: 0;
-            }
-          }
+    gap: 8px;
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      transition: color 0.3s;
     }
-
-    .formBtn{
-        width: 100%;
-        display: flex;
-        button{
-            width: 100%;
-        }
+    &:focus-within label {
+      color: var(--brand);
     }
-   
+    input,
+    textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 16px; /* évite le zoom auto sur iOS */
+      padding: 16px 18px;
+      border: 0;
+      border-radius: 18px;
+      color: var(--ink);
+      background: var(--surface-2);
+      box-shadow: inset 0 0 0 1.5px var(--line);
+      transition: box-shadow 0.3s, transform 0.35s $ease-spring, background 0.3s;
+      &::placeholder {
+        color: var(--muted);
+      }
+      &:focus {
+        outline: 0;
+        background: var(--surface);
+        box-shadow: inset 0 0 0 2px var(--brand), 0 12px 30px -16px var(--brand);
+        transform: translateY(-2px);
+      }
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+  }
+  .formikErrorMessage {
+    font-size: 12.5px;
+    color: #d0524a;
+    min-height: 0;
+    &:empty {
+      display: none;
+    }
+  }
+  .formBtn button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    transition: transform 0.35s $ease-spring, box-shadow 0.3s, background 0.3s;
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+    .plane {
+      transition: transform 0.6s $ease-out;
+    }
+    &:hover:not(:disabled) {
+      box-shadow: 0 18px 36px -16px var(--brand);
+      .plane {
+        transform: translate(4px, -4px) rotate(-10deg);
+      }
+    }
+    &:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    &:disabled {
+      background: var(--line);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+  }
 }
-
-
-.customSelect{
-  position: relative;
-  background-color: white;
-  border: solid 2px $primaryColor;
-  color: $primaryColor;
-  border-radius: 10px;
-  z-index: 900000;
-  cursor: pointer;
-  min-width: 60vw;
-  display: flex;
-  justify-content: center;
-  &.customSelectOptionsVisible{
-    color: $secondaryColor;
+.is-sending .plane {
+  animation: fly 0.9s ease-in infinite;
+}
+@keyframes fly {
+  60% {
+    transform: translate(40px, -30px) rotate(-20deg);
+    opacity: 0;
   }
-  p{
-    width: 98%;
-    padding: 10px 30px;
-    margin: 0;
-    z-index: 900000;
-    font-weight: bold;
-    border-bottom: solid 1px #efefef;
-    text-align: center;
-  }
-  ul{
-    border: solid 2px $primaryColor;
-    border-top: 0;
-    z-index: 800000;
-    padding-top: 10px;
-    background-color:  white;
-    position: absolute;
-    width: 100.5%;
-    top: calc(100% - 10px);
-    left: 50%;
-    transform: translateX(-50%);
-    list-style: none;
-    padding: 10px  0 0 0;
-    margin: 0;
-    border-radius: 0 0 10px 10px;
-    li{
-      margin: 0;
-      padding: 10px 30px;
-      &:hover{
-        color: $primaryColor;
-      }
-      &.selected {
-        background-color: $primaryColor !important;
-        color: white;
-      }
-    }
+  61% {
+    transform: translate(-30px, 20px);
+    opacity: 0;
   }
 }

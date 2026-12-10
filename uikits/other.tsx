@@ -1,80 +1,29 @@
 "use client";
 
-import {
-  ButtonPropsType,
-  CustomSelectOptionType,
-  CustomSelectPropsType,
-  LinkButtonPropsType,
-} from "@/types/others";
-import { useState } from "react";
+import { ButtonPropsType, LinkButtonPropsType } from "@/types/others";
 
 export function Button({ text, isOutline }: ButtonPropsType) {
   return (
-    <button className={"btnStyle " + (isOutline && "btnOulineStyle")}>
-      {text}
+    <button className={"btnStyle" + (isOutline ? " btnOulineStyle" : "")} data-ripple>
+      <span>{text}</span>
     </button>
   );
 }
 
-export function LinkButton({
-  text,
-  isOutline,
-  link,
-  ...rest
-}: LinkButtonPropsType) {
+/** Bouton-lien « tactile » : onde au toucher, attraction magnétique, flèche qui glisse. */
+export function LinkButton({ text, isOutline, link, ...rest }: LinkButtonPropsType) {
   return (
     <a
       href={link}
-      className={"btnStyle " + (isOutline && " btnOulineStyle")}
+      className={"btnStyle" + (isOutline ? " btnOulineStyle" : "")}
+      data-ripple
+      data-magnetic="0.22"
       {...rest}
     >
-      {text}
+      <span className="btn-label">{text}</span>
+      <span className="btn-arrow" aria-hidden>
+        ↗
+      </span>
     </a>
-  );
-}
-
-export function CustomSelect({
-  chooseLabel,
-  options,
-  afterChange,
-}: CustomSelectPropsType) {
-  const [currentOption, setCO] = useState<string | null>(null);
-  const [currentOptionId, setCOI] = useState<number>(0);
-  const [optionsVisible, setOV] = useState<boolean>(false);
-
-  function handleChange(item: CustomSelectOptionType, i: number) {
-    setCO(item.value);
-    setCOI(i);
-    setOV(false);
-    afterChange(item.value);
-  }
-
-  return (
-    <div
-      className={
-        "customSelect " + (optionsVisible ? " customSelectOptionsVisible " : "")
-      }
-    >
-      <p onClick={() => setOV((prev) => !prev)}>
-        {chooseLabel +
-          (currentOption ? ": " + options[currentOptionId].label : "")}
-      </p>
-      {optionsVisible && (
-        <ul>
-          {options.map((item, i) => (
-            <li
-              key={"option nb" + i}
-              onClick={() => handleChange(item, i)}
-              className={
-                (options.length - 1 == i ? "" : " notranslate ") +
-                (currentOption == item.value ? "selected" : "")
-              }
-            >
-              {item.label}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
   );
 }

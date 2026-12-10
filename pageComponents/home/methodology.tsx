@@ -25,18 +25,32 @@ function HomeMyMethodology() {
   ];
 
   return (
-    <div className="home-methodology">
-      <SectionTitle title={"Ma méthodologie"} />
-      <section>
+    <section className="home-methodology" id="home-methodology">
+      <SectionTitle title={"Ma méthodologie"} index="03" kicker="Trois étapes" />
+      {/* Cartes empilées : chacune se colle en haut, la suivante glisse dessus
+          et la précédente bascule doucement vers le fond. */}
+      <div className="m-stack">
         {steps.map((item, i) => (
-          <article key={"methodology-" + i} className="methodologyCard">
-            <span>{item.icon}</span>
-            <h3>{item.title} </h3>
-            <p>{item.text}</p>
+          <article
+            key={"methodology-" + i}
+            className={"methodologyCard tone-" + i}
+            data-stack
+            style={{ ["--i" as string]: i }}
+          >
+            <div className="mc-inner" data-tilt="6">
+              <span className="mc-step">Étape 0{i + 1}</span>
+              <span className="mc-icon">{item.icon}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span className="mc-big" aria-hidden>
+                0{i + 1}
+              </span>
+              <span className="tilt-glare" aria-hidden />
+            </div>
           </article>
         ))}
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 
