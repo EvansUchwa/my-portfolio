@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
-import "../styles/index.scss";
-import "../styles/slick.min.css";
-import { AsideNav } from "@/uikits/Nav";
-import Footer from "@/uikits/footer";
-import { Toaster } from "sonner";
-import { GoogleTranslate } from "@/pageComponents/others/googleTranslate";
-import { AppLoaderContextProvider } from "@/contexts/loader";
-import AppLoader from "@/uikits/loaders";
-import ThemeManager from "@/pageComponents/others/themeManager";
-import { AppThemeContextProvider } from "@/contexts/theme";
+import { Space_Grotesk } from "next/font/google";
+import "../styles/orbit.scss";
 
-const poppins = Poppins({
+// Une seule typo d'affichage ; le texte courant utilise la police système (zéro téléchargement).
+const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "900"],
+  weight: ["400", "500", "700"],
   display: "swap",
+  variable: "--display",
 });
 
 export const metadata: Metadata = {
@@ -32,58 +25,25 @@ export const metadata: Metadata = {
     title: "Evans Djossouvi | Développeur Fullstack",
     description:
       "Développeur fullstack spécialisé en React.js, Node.js, Next.js. Solutions web et SaaS sur mesure.",
-    images: [
-      {
-        url: "/logo-portfolio.PNG",
-        width: 512,
-        height: 512,
-        alt: "Logo Evans Djossouvi",
-      },
-    ],
+    images: [{ url: "/logo-portfolio.PNG", width: 512, height: 512, alt: "Logo Evans Djossouvi" }],
   },
-  keywords: [
-    "Développeur Fullstack",
-    "React.js",
-    "Node.js",
-    "Next.js",
-    "Portfolio",
-    "Evans Djossouvi",
-  ],
-  alternates: {
-    canonical: "https://evansdjossouvi.com/",
-  },
+  keywords: ["Développeur Fullstack", "React.js", "Node.js", "Next.js", "Portfolio", "Evans Djossouvi"],
+  alternates: { canonical: "https://evansdjossouvi.com/" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#9C6E5B",
-  colorScheme: "light dark",
+  themeColor: "#05060d",
+  colorScheme: "dark",
+  viewportFit: "cover",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr">
-      <body className={poppins.className}>
-        <AppThemeContextProvider>
-          <Toaster richColors={true} />
-          <AppLoaderContextProvider>
-            <AppLoader />
-            <GoogleTranslate />
-            <div className="container">
-              <AsideNav />
-              <div className="containerVisible">
-                {children}
-                <Footer />
-              </div>
-            </div>
-            <div className="customCursor" aria-hidden="true" />
-            <ThemeManager />
-          </AppLoaderContextProvider>
-        </AppThemeContextProvider>
-      </body>
+    <html lang="fr" className={display.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

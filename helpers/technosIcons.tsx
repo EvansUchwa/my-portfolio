@@ -21,7 +21,7 @@ import {
   LogosRabbitmqIcon,
   LogosPhp,
   LogosStrapiIcon,
-} from "@/uikits/icons";
+} from "@/components/icons";
 
 export const technosIcons: technosIconType = {
   html: <SkillIconsHtml />,
