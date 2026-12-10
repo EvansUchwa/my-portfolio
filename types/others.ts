@@ -26,6 +26,7 @@ export type WorkType = {
     img: string,
     link: string,
     technos: string[],
+    hidden?: boolean,
 }
 
 export type CustomSelectOptionType = {
