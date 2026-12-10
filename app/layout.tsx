@@ -1,20 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
-import "../styles/index.scss";
-import "../styles/slick.min.css";
-import { AsideNav } from "@/uikits/Nav";
-import Footer from "@/uikits/footer";
-import { Toaster } from "sonner";
-import { GoogleTranslate } from "@/pageComponents/others/googleTranslate";
-import { AppLoaderContextProvider } from "@/contexts/loader";
-import AppLoader from "@/uikits/loaders";
-import ThemeManager from "@/pageComponents/others/themeManager";
-import { AppThemeContextProvider } from "@/contexts/theme";
+import { Fraunces } from "next/font/google";
+import "./globals.css";
+import { themeInitScript } from "@/components/Toggles";
 
-const poppins = Poppins({
+// One display font for titles; body text uses the system font (zero download).
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "900"],
+  weight: ["600"],
   display: "swap",
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -55,7 +49,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#9C6E5B",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3efe6" },
+    { media: "(prefers-color-scheme: dark)", color: "#181612" },
+  ],
   colorScheme: "light dark",
 };
 
@@ -65,25 +62,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body className={poppins.className}>
-        <AppThemeContextProvider>
-          <Toaster richColors={true} />
-          <AppLoaderContextProvider>
-            <AppLoader />
-            <GoogleTranslate />
-            <div className="container">
-              <AsideNav />
-              <div className="containerVisible">
-                {children}
-                <Footer />
-              </div>
-            </div>
-            <div className="customCursor" aria-hidden="true" />
-            <ThemeManager />
-          </AppLoaderContextProvider>
-        </AppThemeContextProvider>
-      </body>
+    <html lang="fr" className={fraunces.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,46 +1,13 @@
-import React, { ReactElement } from "react"
-
-export type SectionTitlePropsType = {
-    title: string
-}
-export type ButtonPropsType = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-    text: string
-    isOutline?: boolean
-}
-
-export type LinkButtonPropsType = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-    text: string
-    isOutline?: boolean
-    link: string
-}
+import { ReactElement } from "react";
 
 export type technosIconType = {
-    [k: string]: ReactElement,
-}
+  [k: string]: ReactElement;
+};
 
 export type WorkType = {
-    name: string,
-    description: string,
-    img: string,
-    link: string,
-    technos: string[],
-}
-
-export type CustomSelectOptionType = {
-    label: string;
-    value: string;
+  name: string;
+  description: string;
+  img: string;
+  link: string;
+  technos: string[];
 };
-export type CustomSelectPropsType = {
-    chooseLabel: string;
-    options: CustomSelectOptionType[];
-    afterChange: Function;
-};
-
-export type LanguageSelectorPropsType = {
-    onChange: Function,
-    value: string
-}
-
-export type GoogleTranslatePropsType = {
-    prefLangCookie: string
-}
