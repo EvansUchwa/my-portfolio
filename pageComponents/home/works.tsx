@@ -6,7 +6,8 @@ import { works } from "@/helpers/rawdata";
 import { SectionTitle } from "../../uikits/sectionTitle";
 import { technosIcons } from "@/helpers/technosIcons";
 
-const FEATURED = works.slice(0, 5);
+// « Ce portfolio » reste dans la collection, mais le tunnel montre les projets clients
+const FEATURED = works.filter((w) => w.name !== "Ce Portfolio").slice(0, 5);
 
 const FILTERS = [
   { label: "Tous", value: "all" },

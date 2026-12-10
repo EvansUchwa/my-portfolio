@@ -16,14 +16,14 @@ export const works: WorkType[] = [
     link: "https://kloo.me",
     technos: ["php", "node", "css", "html", "js"],
   },
-  {
-    name: "Prestige Gold",
-    description:
-      "En tant que développeur de la version canadienne du site Gold Wanted, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
-    img: "prestigegold.webp",
-    link: "https://prestigegold.ca/",
-    technos: ["next", "sass", "docker"],
-  },
+  // {
+  //   name: "Prestige Gold",
+  //   description:
+  //     "En tant que développeur de la version canadienne du site Gold Wanted, j'ai conçu une plateforme conviviale dédiée à l'achat et à la vente de métaux précieux. Le site propose un catalogue détaillé avec des descriptions précises et des prix actualisés en temps réel.Un formulaire de contact facilite les demandes de devis personnalisés. La conception adaptative assure une expérience optimale sur tous les appareils, reflétant mon engagement à allier esthétique, fonctionnalité et performance.",
+  //   img: "prestigegold.webp",
+  //   link: "https://prestigegold.ca/",
+  //   technos: ["next", "sass", "docker"],
+  // },
   {
     name: "Prestige Gold Beta",
     description:
@@ -63,14 +63,14 @@ export const works: WorkType[] = [
   //   link: "https://ecomplane.com/",
   //   technos: ["react", "node", "mongo", "sass"],
   // },
-  {
-    name: "CMPE Commodity",
-    description:
-      "Site vitrine pour des produits de négoce de matières premières, offrant une présentation claire des solutions et services disponibles.",
-    img: "cmpe.webp",
-    link: "https://www.cmpecommodity.com/",
-    technos: ["next", "sass", "github"],
-  },
+  // {
+  //   name: "CMPE Commodity",
+  //   description:
+  //     "Site vitrine pour des produits de négoce de matières premières, offrant une présentation claire des solutions et services disponibles.",
+  //   img: "cmpe.webp",
+  //   link: "https://www.cmpecommodity.com/",
+  //   technos: ["next", "sass", "github"],
+  // },
   // {
   //   name: "Oruhr International",
   //   description:
@@ -104,60 +104,60 @@ export const works: WorkType[] = [
     link: "https://jose-bnex.vercel.app/",
     technos: ["next", "ts", "sass", "vercel"],
   },
-  {
-    name: "Hiretop",
-    description:
-      "Développé en 10 jours pour un test technique, il s'agit d'une application web dédiée à la recherche d'offres d'emploi et de talents digitaux",
-    img: "hiretop.webp",
-    link: "https://hiretop-test.vercel.app/",
-    technos: ["next", "mongo", "vercel"],
-  },
-  {
-    name: "MinanKon Martial Arts",
-    description: "Un site vitrine conçu pour un coach de Taekwondo.",
-    img: "maxCoach.webp",
-    link: "https://max-coach-six.vercel.app/",
-    technos: ["react", "css", "vercel"],
-  },
-  {
-    name: "DidaFire",
-    description:
-      "Un site vitrine créé pour un coach en développement personnel.",
-    img: "didaFire.webp",
-    link: "https://didafir.vercel.app",
-    technos: ["react", "css", "vercel"],
-  },
+  // {
+  //   name: "Hiretop",
+  //   description:
+  //     "Développé en 10 jours pour un test technique, il s'agit d'une application web dédiée à la recherche d'offres d'emploi et de talents digitaux",
+  //   img: "hiretop.webp",
+  //   link: "https://hiretop-test.vercel.app/",
+  //   technos: ["next", "mongo", "vercel"],
+  // },
+  // {
+  //   name: "MinanKon Martial Arts",
+  //   description: "Un site vitrine conçu pour un coach de Taekwondo.",
+  //   img: "maxCoach.webp",
+  //   link: "https://max-coach-six.vercel.app/",
+  //   technos: ["react", "css", "vercel"],
+  // },
+  // {
+  //   name: "DidaFire",
+  //   description:
+  //     "Un site vitrine créé pour un coach en développement personnel.",
+  //   img: "didaFire.webp",
+  //   link: "https://didafir.vercel.app",
+  //   technos: ["react", "css", "vercel"],
+  // },
 
-  {
-    name: "Tags-concept",
-    description: "Un site vitrine réalisé pour un client basé aux États-Unis.",
-    img: "tagConcept.webp",
-    link: "https://christian-startup-vitrine.vercel.app/",
-    technos: ["react", "css", "vercel"],
-  },
+  // {
+  //   name: "Tags-concept",
+  //   description: "Un site vitrine réalisé pour un client basé aux États-Unis.",
+  //   img: "tagConcept.webp",
+  //   link: "https://christian-startup-vitrine.vercel.app/",
+  //   technos: ["react", "css", "vercel"],
+  // },
 
-  {
-    name: "Inperfect",
-    description:
-      "Une reproduction avec animations d'un site vitrine Webflow, réalisée pour le plaisir.",
-    img: "inperfect.webp",
-    link: "https://inperfect-test.vercel.app/",
-    technos: ["html", "css", "vercel"],
-  },
-  {
-    name: "Card Design Simulator",
-    description:
-      "Un prototype de simulateur en ligne permettant de personnaliser des cartes de visite.",
-    img: "cardSimulator.webp",
-    link: "https://kloo-card-simulator.vercel.app/",
-    technos: ["react", "css", "vercel"],
-  },
-  {
-    name: "Todo List App",
-    description:
-      "Mon tout premier projet, une application de gestion de tâches basique.",
-    img: "s1.webp",
-    link: "https://to-do-app-react-snowy.vercel.app/",
-    technos: ["react", "css", "vercel"],
-  },
+  // {
+  //   name: "Inperfect",
+  //   description:
+  //     "Une reproduction avec animations d'un site vitrine Webflow, réalisée pour le plaisir.",
+  //   img: "inperfect.webp",
+  //   link: "https://inperfect-test.vercel.app/",
+  //   technos: ["html", "css", "vercel"],
+  // },
+  // {
+  //   name: "Card Design Simulator",
+  //   description:
+  //     "Un prototype de simulateur en ligne permettant de personnaliser des cartes de visite.",
+  //   img: "cardSimulator.webp",
+  //   link: "https://kloo-card-simulator.vercel.app/",
+  //   technos: ["react", "css", "vercel"],
+  // },
+  // {
+  //   name: "Todo List App",
+  //   description:
+  //     "Mon tout premier projet, une application de gestion de tâches basique.",
+  //   img: "s1.webp",
+  //   link: "https://to-do-app-react-snowy.vercel.app/",
+  //   technos: ["react", "css", "vercel"],
+  // },
 ];
