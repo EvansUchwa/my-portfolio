@@ -2,6 +2,22 @@ import { WorkType } from "@/types/others";
 /** Tous les projets, y compris ceux masqués (hidden: true). */
 export const allWorks: WorkType[] = [
   {
+    name: "Beautyswapp",
+    description:
+      "Beautyswapp est une marketplace de seconde main dédiée à la beauté : les utilisatrices y vendent et achètent des produits de maquillage, de soin et d'hygiène, avec boutique, messagerie, favoris, panier et livraison en France métropolitaine. Le site est disponible en français et en anglais.",
+    img: "beautyswapp.webp",
+    link: "https://beautyswapp.com/fr",
+    technos: [], // TODO : technos à confirmer avec Evans
+  },
+  {
+    name: "Genius Mama",
+    description:
+      "Genius Mama est une application pensée pour accompagner les mamans et simplifier la vie de famille. Une nouvelle version plus simple et plus utile est en préparation, avec une liste d'attente ouverte en attendant son lancement.",
+    img: "geniusmama.webp",
+    link: "https://geniusmamaos.com/",
+    technos: [], // TODO : technos à confirmer avec Evans
+  },
+  {
     name: "France-Assist",
     description:
       "En tant que développeur chez France-assist, j'ai contribué au développement de France-Assist, une application dédiée à fournir des services d'assistance aux utilisateurs en France. Cette application, qui compte plus de 1500 utilisateurs actifs, offre diverses fonctionnalités pour faciliter l'accès à l'assistance et améliorer l'expérience utilisateur.",
