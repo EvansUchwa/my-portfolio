@@ -1,0 +1,114 @@
+/* ===== Apparitions génériques ===== */
+.ab-lead[data-reveal],
+.hw-intro[data-reveal],
+.ct-lead[data-reveal],
+.ab-actions[data-reveal],
+.ct-row[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 34px, -40px);
+  transition: opacity 0.9s ease, transform 1s $ease-out;
+  transition-delay: calc(var(--i, 0) * 90ms);
+  &.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ct-row[data-reveal].is-in {
+  transition: opacity 0.9s ease calc(var(--i, 0) * 90ms), transform 0.35s $ease-spring, box-shadow 0.3s;
+}
+
+/* ===== Téléportation entre sections ===== */
+html.warp-out .page {
+  transform: perspective(1200px) translate3d(0, -4vh, -260px) rotateX(6deg);
+  opacity: 0;
+  filter: blur(6px);
+  transition: transform 0.34s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.34s ease-in, filter 0.34s;
+}
+html.warp-out[data-warp-dir="up"] .page {
+  transform: perspective(1200px) translate3d(0, 4vh, -260px) rotateX(-6deg);
+}
+html.warp-in .page {
+  transform: perspective(1200px) translate3d(0, 0, 220px);
+  opacity: 0;
+  transition: none;
+}
+html.warp-in.warp-land .page {
+  transform: none;
+  opacity: 1;
+  filter: none;
+  transition: transform 0.6s $ease-out, opacity 0.45s ease;
+}
+
+/* ===== Mouvement réduit : tout est posé, rien ne vole ===== */
+html.rm {
+  scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .tunnel {
+    height: auto;
+  }
+  .tunnel-stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    perspective: none;
+    padding: 20px clamp(18px, 5vw, 72px) 0;
+  }
+  .tunnel-space {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+  .tcard {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 0;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+  .tunnel-ghost,
+  .tunnel-hud,
+  .hb-floor {
+    display: none;
+  }
+  .methodologyCard {
+    position: relative;
+    top: 0;
+    transform: none;
+    filter: none;
+    margin-bottom: 24px;
+  }
+  .hb-card,
+  .hbp-text,
+  .hbp-image,
+  .ab-portal,
+  .ct-lid,
+  .sk-tile,
+  [data-tilt] {
+    transform: none !important;
+  }
+  .ab-portal {
+    clip-path: none;
+  }
+  .sk-tile {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-line > span,
+  .hb-card,
+  .hb-kicker,
+  .hb-role,
+  .hpp-contactBtn {
+    animation: none !important;
+  }
+}

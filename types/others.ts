@@ -2,6 +2,8 @@ import React, { ReactElement } from "react"
 
 export type SectionTitlePropsType = {
     title: string
+    index?: string
+    kicker?: string
 }
 export type ButtonPropsType = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
     text: string
@@ -24,6 +26,7 @@ export type WorkType = {
     img: string,
     link: string,
     technos: string[],
+    hidden?: boolean,
 }
 
 export type CustomSelectOptionType = {

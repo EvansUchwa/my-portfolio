@@ -67,88 +67,131 @@ const HomeContact = () => {
     );
   }
 
-  return (
-    <div className="home-contact" id="home-contact">
-      <section className="cp-infos">
-        <SectionTitle title={"Contact"} />
-        <div>
-          <p>
-            <span>
-              <IcBaselineLocationOn />
-            </span>
-            Cotonou , Bénin a Godomey
-          </p>
-          <p>
-            <span>
-              <IcBaselineMail />
-            </span>
-            johnsonevans686@gmail.com
-          </p>
-          <p>
-            <span>
-              <IcBaselineLocalPhone />
-            </span>
-            +229 01 94 67 73 52 /+229 01 46 45 11 95
-          </p>
-        </div>
-        <section>
-          <a
-            href="https://github.com/EvansUchwa"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <MdiGithub />
-          </a>
-          <a href="mailto:johnsonevans686@gmail.com" aria-label="Email">
-            <IcOutlineMail />
-          </a>
-          <a
-            href="https://wa.me/22994677352"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whatsappColor"
-            aria-label="WhatsApp"
-          >
-            <IcBaselineWhatsapp />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/evans-djossouvi-5b81101b0"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whatsappColor"
-            aria-label="LinkedIn"
-          >
-            <MdiLinkedin />
-          </a>
-        </section>
-      </section>
+  async function copy(text: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(label + " copié !");
+    } catch {
+      toast(text);
+    }
+  }
 
-      {messageSent ? (
-        <section className="cp-messageSent">
-          <IcBaselineFactCheck />
-          <h2>Merci beaucoup pour votre prise de contact !</h2>
-          <p>
-            Je m&apos;efforcerai de vous répondre dans les plus brefs délais.
+  return (
+    <section className="home-contact" id="home-contact" data-scene>
+      <div className="ct-lid">
+        <section className="cp-infos">
+          <SectionTitle title={"Contact"} index="05" kicker="Parlons-en" />
+          <p className="ct-lead" data-reveal>
+            Un projet, une idée, une question ? Écris-moi, je réponds vite.
           </p>
-          <button onClick={() => setMessageSent(false)}>J&apos;ai compris</button>
+          <div className="ct-rows">
+            <div className="ct-row" data-reveal style={{ ["--i" as string]: 0 }}>
+              <span>
+                <IcBaselineLocationOn />
+              </span>
+              <p>Cotonou , Bénin a Godomey</p>
+            </div>
+            <button
+              type="button"
+              className="ct-row"
+              data-ripple
+              data-reveal
+              style={{ ["--i" as string]: 1 }}
+              onClick={() => copy("johnsonevans686@gmail.com", "Email")}
+            >
+              <span>
+                <IcBaselineMail />
+              </span>
+              <p>johnsonevans686@gmail.com</p>
+              <em>Copier</em>
+            </button>
+            <button
+              type="button"
+              className="ct-row"
+              data-ripple
+              data-reveal
+              style={{ ["--i" as string]: 2 }}
+              onClick={() => copy("+229 01 94 67 73 52", "Numéro")}
+            >
+              <span>
+                <IcBaselineLocalPhone />
+              </span>
+              <p>+229 01 94 67 73 52 /+229 01 46 45 11 95</p>
+              <em>Copier</em>
+            </button>
+          </div>
+          <div className="ct-socials">
+            <a
+              href="https://github.com/EvansUchwa"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              data-ripple
+              data-magnetic="0.4"
+            >
+              <MdiGithub />
+            </a>
+            <a href="mailto:johnsonevans686@gmail.com" aria-label="Email" data-ripple data-magnetic="0.4">
+              <IcOutlineMail />
+            </a>
+            <a
+              href="https://wa.me/22994677352"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              data-ripple
+              data-magnetic="0.4"
+            >
+              <IcBaselineWhatsapp />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/evans-djossouvi-5b81101b0"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              data-ripple
+              data-magnetic="0.4"
+            >
+              <MdiLinkedin />
+            </a>
+          </div>
         </section>
-      ) : (
-        <section className="cp-form">
-          <FormikProvider value={formik}>
-            <Form>
-              {contactFormFields.map((item, i) => (
-                <FormikFieldProvider {...item} key={"contact-field-" + i} />
-              ))}
-              <FormBtn
-                text={isSubmitting ? "..." : "Envoyer"}
-                isValid={isSubmitting ? false : isValid}
-              />
-            </Form>
-          </FormikProvider>
-        </section>
-      )}
-    </div>
+
+        {messageSent ? (
+          <section className="cp-messageSent">
+            <span className="cp-check">
+              <IcBaselineFactCheck />
+            </span>
+            <h2>Merci beaucoup pour votre prise de contact !</h2>
+            <p>Je m&apos;efforcerai de vous répondre dans les plus brefs délais.</p>
+            <button onClick={() => setMessageSent(false)} data-ripple>
+              J&apos;ai compris
+            </button>
+          </section>
+        ) : (
+          <section className={"cp-form" + (isSubmitting ? " is-sending" : "")}>
+            <FormikProvider value={formik}>
+              <Form>
+                {contactFormFields.map((item, i) => (
+                  <FormikFieldProvider {...item} key={"contact-field-" + i} />
+                ))}
+                <FormBtn
+                  text={
+                    <>
+                      <span>{isSubmitting ? "Envoi…" : "Envoyer"}</span>
+                      <svg className="plane" viewBox="0 0 24 24" width="20" height="20" aria-hidden>
+                        <path fill="currentColor" d="M2.6 11.1 20.3 3.4c.8-.3 1.6.5 1.2 1.3l-7.7 17.6c-.4.9-1.7.8-1.9-.1l-1.7-6.4a1 1 0 0 0-.7-.7L3.1 13c-.9-.3-1-1.5-.5-1.9z" />
+                      </svg>
+                    </>
+                  }
+                  isValid={isSubmitting ? false : isValid}
+                />
+              </Form>
+            </FormikProvider>
+          </section>
+        )}
+      </div>
+    </section>
   );
 };
 

@@ -1,0 +1,153 @@
+/* ===== 2. À propos — portail photo qui s'ouvre + texte qui s'allume au défilement ===== */
+.home-about {
+  --in: 0;
+  position: relative;
+  padding: clamp(80px, 14vh, 160px) clamp(18px, 5vw, 72px);
+}
+.ab-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.abpImg {
+  position: sticky;
+  top: 12vh;
+  perspective: 1000px;
+}
+.ab-portal {
+  position: relative;
+  border-radius: 36px;
+  overflow: hidden;
+  aspect-ratio: 0.72;
+  background: var(--brand);
+  box-shadow: var(--shadow-lg);
+  /* le portail s'ouvre depuis un cercle et se redresse en arrivant */
+  clip-path: circle(calc(18% + var(--in) * 90%) at 50% 55%);
+  transform: rotateY(calc(var(--ry) + (1 - var(--in)) * 24deg)) rotateX(var(--rx))
+    translateZ(calc((1 - var(--in)) * -200px));
+  transition: transform 0.5s $ease-out;
+}
+.ab-photo {
+  position: absolute;
+  inset: -12% 0;
+  transform: translateY(var(--py, 0)) scale(calc(1.35 - var(--in) * 0.25));
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.ab-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.28), transparent 50%);
+  mix-blend-mode: soft-light;
+}
+.ab-badges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ab-badge {
+  position: absolute;
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
+  transform: translateY(var(--py, 0)) scale(calc(0.6 + var(--in) * 0.4));
+  opacity: var(--in);
+  b {
+    font-family: var(--font-d);
+    font-size: 22px;
+    color: var(--brand);
+    margin-right: 4px;
+  }
+  &.b1 {
+    top: 10%;
+    right: -12%;
+  }
+  &.b2 {
+    bottom: 22%;
+    left: -12%;
+  }
+  &.b3 {
+    bottom: -3%;
+    right: 6%;
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+.abp-Text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 4vh;
+}
+.ab-lead {
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.1;
+  em {
+    font-style: normal;
+    color: var(--brand);
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.02em;
+      height: 0.14em;
+      background: currentColor;
+      opacity: 0.35;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 1s $ease-out 0.4s;
+    }
+  }
+  &.is-in em::after {
+    transform: none;
+  }
+}
+.scrub {
+  --k: 0;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.75;
+  span {
+    /* chaque mot s'allume quand la progression le dépasse */
+    opacity: clamp(0.16, calc(var(--k) * (var(--n) + 12) - var(--i)), 1);
+    transition: opacity 0.2s linear;
+  }
+}
+.ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: $mobile) {
+  .ab-grid {
+    grid-template-columns: 1fr;
+  }
+  .abpImg {
+    position: relative;
+    top: 0;
+    width: 78%;
+    margin: 0 auto;
+  }
+  .ab-badge {
+    font-size: 12px;
+    padding: 8px 12px;
+    b {
+      font-size: 18px;
+    }
+  }
+}

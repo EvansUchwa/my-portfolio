@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Syne } from "next/font/google";
 import "../styles/index.scss";
-import "../styles/slick.min.css";
-import { AsideNav } from "@/uikits/Nav";
+import Dock from "@/components/nav/Dock";
+import MotionRoot from "@/components/motion/MotionRoot";
+import Backdrop from "@/components/Backdrop";
+import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/uikits/footer";
 import { Toaster } from "sonner";
 import { GoogleTranslate } from "@/pageComponents/others/googleTranslate";
@@ -15,6 +17,14 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "900"],
   display: "swap",
+  variable: "--font-body",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -65,22 +75,37 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body className={poppins.className}>
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        {/* applique le thème enregistré avant le premier rendu (évite le flash clair → sombre) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("edsv-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className={`${poppins.className} ${poppins.variable} ${syne.variable}`}>
         <AppThemeContextProvider>
-          <Toaster richColors={true} />
+          <Toaster richColors={true} position="top-center" />
           <AppLoaderContextProvider>
             <AppLoader />
-            <GoogleTranslate />
-            <div className="container">
-              <AsideNav />
-              <div className="containerVisible">
-                {children}
-                <Footer />
+            <Backdrop />
+            <header className="topbar">
+              <a href="#home-banner" className="topbar-logo notranslate" aria-label="Evans Djossouvi, retour en haut" data-ripple>
+                ED<span>.</span>
+              </a>
+              <div className="topbar-actions">
+                <GoogleTranslate />
+                <ThemeManager />
               </div>
-            </div>
-            <div className="customCursor" aria-hidden="true" />
-            <ThemeManager />
+            </header>
+            <main className="page">
+              {children}
+              <Footer />
+            </main>
+            <Dock />
+            <CustomCursor />
+            <MotionRoot />
           </AppLoaderContextProvider>
         </AppThemeContextProvider>
       </body>

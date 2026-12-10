@@ -1,5 +1,30 @@
 import { WorkType } from "@/types/others";
-export const works: WorkType[] = [
+/** Tous les projets, y compris ceux masqués (hidden: true). */
+export const allWorks: WorkType[] = [
+  {
+    name: "Beautyswapp",
+    description:
+      "En tant que Lead Dev Fullstack, j'ai développé Beautyswapp (de février à novembre 2026) et j'en assure aujourd'hui la maintenance. C'est une marketplace de seconde main dédiée à la beauté : les utilisatrices y vendent et achètent des produits de maquillage, de soin et d'hygiène, avec boutique, messagerie, favoris, panier, paiement Stripe et livraison en France métropolitaine. La plateforme est disponible en français et en anglais.",
+    img: "beautyswapp.webp",
+    link: "https://beautyswapp.com/fr",
+    technos: ["next", "strapi", "zustand", "stripe"],
+  },
+  {
+    name: "Genius Mama",
+    description:
+      "En tant que Lead Dev Fullstack, je développe Genius Mama, une application pensée pour accompagner les mamans et simplifier la vie de famille. Une nouvelle version plus simple et plus utile est en préparation, avec une liste d'attente ouverte en attendant son lancement.",
+    img: "geniusmama.webp",
+    link: "https://geniusmamaos.com/",
+    technos: ["next", "reactnative", "redux", "stripe"],
+  },
+  {
+    name: "Safe",
+    description:
+      "En tant que Lead Dev Fullstack web et mobile Android (Kotlin), j'ai développé SAFE, une application Android de protection de la vie privée : photos et fichiers chiffrés de bout en bout en zero-knowledge, coffre-fort, verrouillage d'applications et contrôle à distance du téléphone en cas de vol, de perte ou de saisie. Disponible en APK bêta.",
+    img: "safe.webp",
+    link: "https://safe-app.io/",
+    technos: ["android", "kotlin"], // TODO : stack web à confirmer avec Evans
+  },
   {
     name: "France-Assist",
     description:
@@ -26,6 +51,7 @@ export const works: WorkType[] = [
   },
   {
     name: "Prestige Gold Beta",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Un prototype de la version canadienne du site Prestige Gold, réalisé et valide par le client. et qui avait servi de vitrine en attendant la mise en production de la version finale.",
     img: "prestigegold-beta.webp",
@@ -65,6 +91,7 @@ export const works: WorkType[] = [
   // },
   {
     name: "CMPE Commodity",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Site vitrine pour des produits de négoce de matières premières, offrant une présentation claire des solutions et services disponibles.",
     img: "cmpe.webp",
@@ -98,6 +125,7 @@ export const works: WorkType[] = [
   },
   {
     name: "BNEX",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Un site vitrine pour une entreprise de marketing locale. Le site est actuellement en cours de lancement",
     img: "bnex.webp",
@@ -106,6 +134,7 @@ export const works: WorkType[] = [
   },
   {
     name: "Hiretop",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Développé en 10 jours pour un test technique, il s'agit d'une application web dédiée à la recherche d'offres d'emploi et de talents digitaux",
     img: "hiretop.webp",
@@ -114,6 +143,7 @@ export const works: WorkType[] = [
   },
   {
     name: "MinanKon Martial Arts",
+    hidden: true, // gardé dans le code, masqué du site
     description: "Un site vitrine conçu pour un coach de Taekwondo.",
     img: "maxCoach.webp",
     link: "https://max-coach-six.vercel.app/",
@@ -121,6 +151,7 @@ export const works: WorkType[] = [
   },
   {
     name: "DidaFire",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Un site vitrine créé pour un coach en développement personnel.",
     img: "didaFire.webp",
@@ -130,6 +161,7 @@ export const works: WorkType[] = [
 
   {
     name: "Tags-concept",
+    hidden: true, // gardé dans le code, masqué du site
     description: "Un site vitrine réalisé pour un client basé aux États-Unis.",
     img: "tagConcept.webp",
     link: "https://christian-startup-vitrine.vercel.app/",
@@ -138,6 +170,7 @@ export const works: WorkType[] = [
 
   {
     name: "Inperfect",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Une reproduction avec animations d'un site vitrine Webflow, réalisée pour le plaisir.",
     img: "inperfect.webp",
@@ -146,6 +179,7 @@ export const works: WorkType[] = [
   },
   {
     name: "Card Design Simulator",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Un prototype de simulateur en ligne permettant de personnaliser des cartes de visite.",
     img: "cardSimulator.webp",
@@ -154,6 +188,7 @@ export const works: WorkType[] = [
   },
   {
     name: "Todo List App",
+    hidden: true, // gardé dans le code, masqué du site
     description:
       "Mon tout premier projet, une application de gestion de tâches basique.",
     img: "s1.webp",
@@ -161,3 +196,6 @@ export const works: WorkType[] = [
     technos: ["react", "css", "vercel"],
   },
 ];
+
+/** Projets affichés sur le site. */
+export const works: WorkType[] = allWorks.filter((w) => !w.hidden);
