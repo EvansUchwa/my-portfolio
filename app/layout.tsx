@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
-import "../styles/index.scss";
-import "../styles/slick.min.css";
-import { AsideNav } from "@/uikits/Nav";
-import Footer from "@/uikits/footer";
-import { Toaster } from "sonner";
-import { GoogleTranslate } from "@/pageComponents/others/googleTranslate";
-import { AppLoaderContextProvider } from "@/contexts/loader";
-import AppLoader from "@/uikits/loaders";
-import ThemeManager from "@/pageComponents/others/themeManager";
-import { AppThemeContextProvider } from "@/contexts/theme";
+import { Bricolage_Grotesque, VT323 } from "next/font/google";
+import "../styles/tv.scss";
 
-const poppins = Poppins({
+const sans = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "900"],
   display: "swap",
+  variable: "--f-sans",
 });
+
+const osd = VT323({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--f-osd",
+});
+
+// Applies the saved remote style before the first paint (no flash).
+const themeBoot = `try{document.documentElement.dataset.theme=localStorage.getItem("tv-theme")||"sombre"}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://evansdjossouvi.com"),
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#9C6E5B",
+  themeColor: "#0b0b10",
   colorScheme: "light dark",
 };
 
@@ -65,25 +66,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body className={poppins.className}>
-        <AppThemeContextProvider>
-          <Toaster richColors={true} />
-          <AppLoaderContextProvider>
-            <AppLoader />
-            <GoogleTranslate />
-            <div className="container">
-              <AsideNav />
-              <div className="containerVisible">
-                {children}
-                <Footer />
-              </div>
-            </div>
-            <div className="customCursor" aria-hidden="true" />
-            <ThemeManager />
-          </AppLoaderContextProvider>
-        </AppThemeContextProvider>
-      </body>
+    <html lang="fr" data-theme="sombre" className={`${sans.variable} ${osd.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
