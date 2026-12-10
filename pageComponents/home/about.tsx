@@ -36,10 +36,10 @@ const HomeAbout = () => {
           <div className="ab-portal" data-tilt="8">
             <div className="ab-photo" data-parallax="0.08">
               <Image
-                src="/img/me.webp"
+                src="/img/me-costume.webp"
                 alt="Portrait d'Evans Djossouvi"
-                width={640}
-                height={910}
+                width={1024}
+                height={1536}
                 sizes="(max-width: 900px) 86vw, 38vw"
               />
             </div>
