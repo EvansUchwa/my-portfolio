@@ -49,15 +49,6 @@ export const allWorks: WorkType[] = [
     link: "https://prestigegold.ca/",
     technos: ["next", "sass", "docker"],
   },
-  {
-    name: "Prestige Gold Beta",
-    hidden: true, // gardé dans le code, masqué du site
-    description:
-      "Un prototype de la version canadienne du site Prestige Gold, réalisé et valide par le client. et qui avait servi de vitrine en attendant la mise en production de la version finale.",
-    img: "prestigegold-beta.webp",
-    link: "https://prestigegold-beta.vercel.app/",
-    technos: ["next", "sass", "docker"],
-  },
   // {
   //   name: "Dofra",
   //   description:
@@ -89,15 +80,6 @@ export const allWorks: WorkType[] = [
   //   link: "https://ecomplane.com/",
   //   technos: ["react", "node", "mongo", "sass"],
   // },
-  {
-    name: "CMPE Commodity",
-    hidden: true, // gardé dans le code, masqué du site
-    description:
-      "Site vitrine pour des produits de négoce de matières premières, offrant une présentation claire des solutions et services disponibles.",
-    img: "cmpe.webp",
-    link: "https://www.cmpecommodity.com/",
-    technos: ["next", "sass", "github"],
-  },
   // {
   //   name: "Oruhr International",
   //   description:
@@ -110,7 +92,8 @@ export const allWorks: WorkType[] = [
   {
     name: "Cleopatra",
     description:
-      "Une plateforme de rencontre pour adultes développée pour un client basé au Canada. Elle compte actuellement 4000 utilisateurs, dont 500 actifs.",
+      "Une plateforme de rencontre pour adultes développée pour un client basé au Canada. Elle compte actuellement 4000 utilisateurs, dont 500 actifs. L'application est momentanément indisponible, pour des raisons propres à mon client.",
+    unavailable: true, // indisponible pour l'instant (raisons propres au client)
     img: "cleopatra.webp",
     link: "https://cleopatra.sx",
     technos: ["react", "node", "mongo", "sass", "docker"],

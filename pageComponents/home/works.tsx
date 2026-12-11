@@ -196,6 +196,7 @@ function WorkCard({
           height={340}
           sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 30vw"
         />
+        {item.unavailable && <span className="wcard-off">Momentanément indisponible</span>}
       </div>
       <div className="wcard-body">
         <h4 className="notranslate">{item.name}</h4>
