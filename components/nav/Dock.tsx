@@ -55,11 +55,13 @@ export default function Dock() {
   const [overview, setOverview] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const [pill, setPill] = useState({ x: 0, w: 0 });
+  const lockUntil = useRef(0);
 
   useEffect(() => {
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
+        if (Date.now() < lockUntil.current) return; // on vient de taper une rubrique : l'indicateur y reste
         for (const e of entries) {
           if (e.isIntersecting) {
             const i = SECTIONS.findIndex((s) => s.id === e.target.id);
@@ -80,8 +82,14 @@ export default function Dock() {
       if (btn) setPill({ x: btn.offsetLeft, w: btn.offsetWidth });
     };
     place();
+    // se recale dès que la barre change de taille (rotation, barre d'adresse mobile, fin de transition…)
+    const ro = new ResizeObserver(place);
+    if (listRef.current) ro.observe(listRef.current);
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", place);
+    };
   }, [active]);
 
   return (
@@ -96,7 +104,11 @@ export default function Dock() {
               aria-current={i === active ? "true" : undefined}
               aria-label={s.label}
               data-ripple
-              onClick={() => warpTo(s.id)}
+              onClick={() => {
+                lockUntil.current = Date.now() + 1100;
+                setActive(i);
+                warpTo(s.id);
+              }}
             >
               <DockIcon id={s.id} />
               <span>{s.short}</span>
