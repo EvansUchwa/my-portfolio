@@ -570,3 +570,74 @@ html.has-sheet {
     z-index: 2;
   }
 }
+
+/* « Le placard » : projets masqués de la liste principale, consultables sur demande */
+.closet {
+  margin-top: clamp(36px, 6vw, 64px);
+}
+.closet-door {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1.5px dashed var(--line);
+  transition: border-color 0.3s, transform 0.35s $ease-spring;
+  &:hover {
+    border-color: var(--brand);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+.closet-ico {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 22px;
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+.closet-txt {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  b {
+    font-family: var(--font-d);
+    font-size: clamp(17px, 2vw, 21px);
+  }
+  small {
+    font-size: 14px;
+    color: var(--muted);
+  }
+}
+.closet-chev {
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--brand);
+  transition: transform 0.4s $ease-spring;
+}
+.closet.is-open .closet-chev {
+  transform: rotate(45deg);
+}
+.closet-grid {
+  margin-top: 22px;
+  .wcard-media img {
+    filter: saturate(0.75);
+  }
+}
+html.rm .closet-chev,
+html.rm .closet-door {
+  transition: none;
+}
