@@ -199,3 +199,5 @@ export const allWorks: WorkType[] = [
 
 /** Projets affichés sur le site. */
 export const works: WorkType[] = allWorks.filter((w) => !w.hidden);
+/** Projets masqués de la liste principale, consultables dans « le placard ». */
+export const sideProjects: WorkType[] = allWorks.filter((w) => w.hidden);
