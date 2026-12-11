@@ -4,6 +4,8 @@
   box-sizing: border-box;
 }
 html {
+  /* la page zoome pendant la téléportation : sans ça, la vue s'élargit sur mobile et décale la barre du bas */
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }

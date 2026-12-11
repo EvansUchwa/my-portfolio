@@ -33,7 +33,6 @@ export const metadata: Metadata = {
   applicationName: "Portfolio - Evans Djossouvi",
   description:
     "Evans Djossouvi est un développeur fullstack spécialisé en React.js, Node.js, Next.js et Capacitor. Conception de solutions SaaS performantes et scalables.",
-  icons: "/logo.ico",
   openGraph: {
     type: "website",
     locale: "fr_FR",
@@ -42,14 +41,12 @@ export const metadata: Metadata = {
     title: "Evans Djossouvi | Développeur Fullstack",
     description:
       "Développeur fullstack spécialisé en React.js, Node.js, Next.js. Solutions web et SaaS sur mesure.",
-    images: [
-      {
-        url: "/logo-portfolio.PNG",
-        width: 512,
-        height: 512,
-        alt: "Logo Evans Djossouvi",
-      },
-    ],
+  },
+  // favicon.ico, icon.png, apple-icon.png, opengraph-image.jpg et twitter-image.jpg (dossier app/) sont détectés par Next
+  twitter: {
+    card: "summary_large_image",
+    title: "Evans Djossouvi | Développeur Fullstack",
+    description: "Développeur fullstack spécialisé en React.js, Node.js, Next.js. Solutions web et SaaS sur mesure.",
   },
   keywords: [
     "Développeur Fullstack",
@@ -92,7 +89,8 @@ export default function RootLayout({
             <Backdrop />
             <header className="topbar">
               <a href="#home-banner" className="topbar-logo notranslate" aria-label="Evans Djossouvi, retour en haut" data-ripple>
-                ED<span>.</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/logo-128.webp" alt="" width={48} height={48} />
               </a>
               <div className="topbar-actions">
                 <GoogleTranslate />
