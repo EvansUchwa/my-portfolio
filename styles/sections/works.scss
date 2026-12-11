@@ -295,6 +295,7 @@
   }
 }
 .wcard-media {
+  position: relative;
   aspect-ratio: 16/9;
   overflow: hidden;
   img {
@@ -640,4 +641,19 @@ html.has-sheet {
 html.rm .closet-chev,
 html.rm .closet-door {
   transition: none;
+}
+
+/* app momentanément hors ligne */
+.wcard-off {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(18, 26, 51, 0.82);
+  backdrop-filter: blur(6px);
 }

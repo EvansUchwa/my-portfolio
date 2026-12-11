@@ -27,6 +27,8 @@ export type WorkType = {
     link: string,
     technos: string[],
     hidden?: boolean,
+    /** app momentanément hors ligne : on garde le lien mais on ne le propose pas */
+    unavailable?: boolean,
 }
 
 export type CustomSelectOptionType = {

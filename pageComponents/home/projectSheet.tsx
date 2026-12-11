@@ -60,7 +60,9 @@ export default function ProjectSheet({ work, onClose }: { work: WorkType | null;
               ))}
             </ul>
           )}
-          {work.link ? (
+          {work.unavailable ? (
+            <span className="tcard-soon">Momentanément indisponible</span>
+          ) : work.link ? (
             <a href={work.link} target="_blank" rel="noopener noreferrer" className="btnStyle psheet-go" data-ripple>
               <span className="btn-label">Consulter le projet</span>
               <span className="btn-arrow" aria-hidden>↗</span>
